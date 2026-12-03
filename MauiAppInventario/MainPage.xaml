@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppInventario.MainPage"
+    Title="Inventario">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="15">
+
+        <Label Grid.Row="0"
+               Text="Lista de productos"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Button Grid.Row="1"
+                x:Name="cmdNuevo"
+                Text="Nuevo producto"
+                Clicked="cmdNuevo_Clicked" />
+
+        <CollectionView Grid.Row="2"
+                        x:Name="lstProductos"
+                        SelectionMode="Single"
+                        SelectionChanged="lstProductos_SelectionChanged">
+
+            <CollectionView.EmptyView>
+                <Label Text="No hay productos registrados"
+                       HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="15"
+                            Margin="0,5"
+                            Stroke="Gray">
+
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label Text="{Binding Nombre}"
+                                   FontSize="20"
+                                   FontAttributes="Bold" />
+
+                            <Label Text="{Binding Precio, StringFormat='Precio: ${0:F2}'}" />
+
+                            <Label Text="{Binding Cantidad, StringFormat='Cantidad: {0}'}" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

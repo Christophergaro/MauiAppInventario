@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppInventario.Pagina2"
+    Title="Detalle del producto">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="15">
+
+            <Label Text="Datos del producto"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Nombre" />
+
+            <Entry x:Name="txtNombre"
+                   Placeholder="Ingrese el nombre" />
+
+            <Label Text="Precio" />
+
+            <Entry x:Name="txtPrecio"
+                   Placeholder="Ingrese el precio"
+                   Keyboard="Numeric" />
+
+            <Label Text="Cantidad" />
+
+            <Entry x:Name="txtCantidad"
+                   Placeholder="Ingrese la cantidad"
+                   Keyboard="Numeric" />
+
+            <Button x:Name="cmdGuardar"
+                    Text="Guardar"
+                    Clicked="cmdGuardar_Clicked" />
+
+            <Button x:Name="cmdEliminar"
+                    Text="Eliminar"
+                    BackgroundColor="Firebrick"
+                    TextColor="White"
+                    Clicked="cmdEliminar_Clicked" />
+
+            <Button x:Name="cmdCancelar"
+                    Text="Cancelar"
+                    Clicked="cmdCancelar_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
